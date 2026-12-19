@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Шаг 4. Собираю итоговый NN_26_ver2.xlsx по шаблону предыдущего месяца.
-
-Беру:
-  * combined_data_MM26.xlsx — цены по участникам;
-  * koeff.xls — коэффициенты оплаты мощности;
-  * прошлый ver2.xlsx — как шаблон (оформление, ширины, формулы, лист Regions).
-
-Получаются 4 листа: Sheet1, Main, Coefficient, Regions.
-"""
+# Шаг 4. Собираю итоговый NN_26_ver2.xlsx по шаблону предыдущего месяца.
+#
+# Беру:
+#   * combined_data_MM26.xlsx — цены по участникам;
+#   * koeff.xls — коэффициенты оплаты мощности;
+#   * прошлый ver2.xlsx — как шаблон (оформление, ширины, формулы, лист Regions).
+#
+# Получаются 4 листа: Sheet1, Main, Coefficient, Regions.
 
 from __future__ import annotations
 
@@ -30,8 +29,8 @@ def find_file(month_dir: Path, mask: str) -> Path:
     return matches[0]
 
 
+# Читаю combined_data без шапки (строка 1 — имена файлов-участников).
 def read_combined(path: Path) -> list[list[object]]:
-    """Читаю combined_data без шапки (строка 1 — имена файлов-участников)."""
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     ws = wb.active
     rows = [list(row) for row in ws.iter_rows(min_row=2, values_only=True)]
@@ -42,12 +41,10 @@ def read_combined(path: Path) -> list[list[object]]:
     return rows
 
 
+# Коэффициенты лежат в старом .xls: читаю через xlrd.
+# В первых пяти строках шапка, дальше 267 строк данных. Номера ГТП — в колонке D
+# (индекс 3), коэффициенты — в колонках H и I (индексы 7 и 8).
 def read_koeff(path: Path) -> list[list[object]]:
-    """Коэффициенты лежат в старом .xls: читаю через xlrd.
-
-    В первых пяти строках шапка, дальше 267 строк данных. Номера ГТП — в колонке D
-    (индекс 3), коэффициенты — в колонках H и I (индексы 7 и 8).
-    """
     book = xlrd.open_workbook(str(path))
     sheet = book.sheet_by_index(0)
 
@@ -72,8 +69,8 @@ def clear_sheet(ws, max_row: int, max_col: int) -> None:
             ws.cell(row=r, column=c).value = None
 
 
+# Перезаполняю лист Coefficient, сохраняя объединённые ячейки из шаблона.
 def fill_coefficient(co, krows: list[list[object]]) -> None:
-    """Перезаполняю лист Coefficient, сохраняя объединённые ячейки из шаблона."""
     # В шаблоне уже есть объединения (например, субъект/участник на несколько ГТП).
     # openpyxl не даёт менять значение внутри MergedCell, поэтому сначала разъединяю,
     # потом чищу, пишу новые значения и возвращаю те же диапазоны.
@@ -155,9 +152,9 @@ def find_soffice() -> str | None:
     return None
 
 
+# openpyxl сохраняет формулы без кэша. Пересчитываю файл через LibreOffice,
+# иначе при чтении через pandas data_only=True коэффициенты будут пустыми.
 def recalc_with_libreoffice(path: Path) -> bool:
-    """openpyxl сохраняет формулы без кэша. Пересчитываю файл через LibreOffice,
-    иначе при чтении через pandas data_only=True коэффициенты будут пустыми."""
     soffice = find_soffice()
     if not soffice:
         print("LibreOffice не найден — оставляю без кэша (Excel пересчитает при открытии).")

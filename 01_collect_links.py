@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Шаг 1. Собираю ссылки на .xls за месяц со страницы АТС.
-
-На странице /results/market/svnc нет прямых ссылок на файлы. Месяц выбирается
-в <select>, а HTML со ссылками подгружается отдельным POST-запросом на /js-data.
-Скрипт повторяет этот запрос и сохраняет ссылки в links.txt.
-"""
+# Шаг 1. Собираю ссылки на .xls за месяц со страницы АТС.
+#
+# На странице /results/market/svnc нет прямых ссылок на файлы. Месяц выбирается
+# в <select>, а HTML со ссылками подгружается отдельным POST-запросом на /js-data.
+# Скрипт повторяет этот запрос и сохраняет ссылки в links.txt.
 
 from __future__ import annotations
 
@@ -43,8 +42,8 @@ ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 XLS_RE = re.compile(r'href="([^"]+\.xls)"', re.IGNORECASE)
 
 
+# '08.26' -> '082026': такой value стоит у <option> на странице АТС.
 def month_to_period(month: str) -> str:
-    """'08.26' -> '082026': такой value стоит у <option> на странице АТС."""
     match = re.fullmatch(r"(\d{2})\.(\d{2})", month.strip())
     if not match:
         raise SystemExit("Месяц нужен в формате 08.26 (ММ.ГГ).")
@@ -52,13 +51,11 @@ def month_to_period(month: str) -> str:
     return f"{mm}20{yy}"
 
 
+# Достаю из <select> месяцы и их data-атрибуты:
+# data-url           — раздел сайта (results/market/svnc);
+# data-published     — дата публикации, она входит в id запроса;
+# data-file-template-id, data-step — тоже часть id.
 def parse_month_options(page_html: str) -> dict[str, dict[str, str]]:
-    """Достаю из <select> месяцы и их data-атрибуты.
-
-    data-url           — раздел сайта (results/market/svnc)
-    data-published     — дата публикации, она входит в id запроса
-    data-file-template-id, data-step — тоже часть id
-    """
     months: dict[str, dict[str, str]] = {}
     for attrs, label in OPTION_RE.findall(page_html):
         data = dict(ATTR_RE.findall(attrs))

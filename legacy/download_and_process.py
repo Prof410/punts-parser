@@ -13,8 +13,8 @@ import time
 # Имя файла со ссылками
 LINKS_FILE = 'links.txt'
 
+# Извлекает имя файла из URL
 def get_filename_from_url(url):
-    """Извлекает имя файла из URL"""
     parsed_url = urlparse(url)
     basename = os.path.basename(parsed_url.path)
     if '.' in basename:
@@ -22,8 +22,8 @@ def get_filename_from_url(url):
     else:
         return f"downloaded_file_{int(time.time())}"
 
+# Скачивает один файл с отключённой SSL-проверкой
 def download_file(url, folder='.'):
-    """Скачивает один файл с отключённой SSL-проверкой"""
     try:
         requests.packages.urllib3.disable_warnings(
             requests.packages.urllib3.exceptions.InsecureRequestWarning
@@ -63,8 +63,8 @@ def download_file(url, folder='.'):
         print(f"❌ Ошибка при скачивании {url}: {e}")
         return False
 
+# Обрабатывает все Excel-файлы в папке
 def process_excel_files(folder):
-    """Обрабатывает все Excel-файлы в папке"""
     file_list = os.listdir(folder)
     combined_data = pd.DataFrame()
 

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Шаг 2. Скачиваю все .xls месяца из links.txt в папку files/.
-
-Скачиваю последовательно с небольшой паузой: 134 запроса подряд без паузы —
-лишний риск получить блокировку. Уже скачанные файлы не трогаю.
-"""
+# Шаг 2. Скачиваю все .xls месяца из links.txt в папку files/.
+#
+# Скачиваю последовательно с небольшой паузой: 134 запроса подряд без паузы —
+# лишний риск получить блокировку. Уже скачанные файлы не трогаю.
 
 from __future__ import annotations
 
@@ -37,21 +36,21 @@ XLS_MAGIC = bytes.fromhex("D0CF11E0A1B11AE1")
 MIN_XLS_SIZE = 20_000
 
 
+# Имя файла из URL — на АТС оно совпадает с именем в Content-Disposition.
 def filename_from_url(url: str) -> str:
-    """Имя файла из URL — на АТС оно совпадает с именем в Content-Disposition."""
     return unquote(urlparse(url).path.rsplit("/", 1)[-1])
 
 
+# Файл уже скачан полностью и это действительно .xls?
 def is_ready_xls(path: Path) -> bool:
-    """Файл уже скачан полностью и это действительно .xls?"""
     if not path.exists() or path.stat().st_size < MIN_XLS_SIZE:
         return False
     with path.open("rb") as fh:
         return fh.read(8) == XLS_MAGIC
 
 
+# Скачиваю один файл с повторами. Пишу через .part, чтобы не оставить битый файл.
 def download_one(session: requests.Session, url: str, path: Path, retries: int = 4) -> bool:
-    """Скачиваю один файл с повторами. Пишу через .part, чтобы не оставить битый файл."""
     for attempt in range(1, retries + 1):
         try:
             response = session.get(url, timeout=120, verify=False)

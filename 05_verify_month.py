@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Шаг 5. Проверяю, что итоговый ver2.xlsx совпадает с исходными данными.
-
-Проверяю три вещи:
-  1) Sheet1 = combined_data (без строки с именами файлов);
-  2) Main = Sheet1, развёрнутый по участникам;
-  3) Coefficient = исходный koeff.xls.
-Плюс смотрю, что формулы на месте и в них есть закэшированные значения.
-"""
+# Шаг 5. Проверяю, что итоговый ver2.xlsx совпадает с исходными данными.
+#
+# Проверяю три вещи:
+#   1) Sheet1 = combined_data (без строки с именами файлов);
+#   2) Main = Sheet1, развёрнутый по участникам;
+#   3) Coefficient = исходный koeff.xls.
+# Плюс смотрю, что формулы на месте и в них есть закэшированные значения.
 
 from __future__ import annotations
 
@@ -20,8 +19,8 @@ import openpyxl
 import xlrd
 
 
+# Сравниваю с допуском для float: в таблицах бывают длинные хвосты.
 def same(a: object, b: object) -> bool:
-    """Сравниваю с допуском для float: в таблицах бывают длинные хвосты."""
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
         if isinstance(a, bool) or isinstance(b, bool):
             return a == b
@@ -33,8 +32,8 @@ def same(a: object, b: object) -> bool:
     return str(a) == str(b)
 
 
+# Так же, как в 04_build_ver2.py: читаю xls через xlrd, данные с 6-й строки.
 def read_koeff(path: Path) -> list[list[object]]:
-    """Так же, как в 04_build_ver2.py: читаю xls через xlrd, данные с 6-й строки."""
     sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
     rows = []
     for r in range(6, sheet.nrows):
