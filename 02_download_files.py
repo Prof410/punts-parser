@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+
 # Шаг 2. Скачиваю все .xls месяца из links.txt в папку files/.
-#
+
 # Скачиваю последовательно с небольшой паузой: 134 запроса подряд без паузы —
 # лишний риск получить блокировку. Уже скачанные файлы не трогаю.
 
@@ -76,7 +78,7 @@ def download_one(session: requests.Session, url: str, path: Path, retries: int =
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Шаг 2. Скачиваю все .xls месяца из links.txt в папку files/.")
     parser.add_argument("month_dir", type=Path, help="папка месяца, например data/2026/08.26")
     parser.add_argument("--delay", type=float, default=0.15, help="пауза между запросами, сек")
     args = parser.parse_args()
