@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+
 # Шаг 3. Чищу .xls и собираю месячную сводку combined_data_MM26.xlsx.
-#
+
 # В исходных файлах АТС ~811 строк, но для сводки нужны только 24 строки
 # с ценами по зонам суток. Скрипт оставляет их, сохраняет каждый файл в .xlsx
 # и склеивает значения всех участников в один широкий столбец-таблицу.
@@ -59,7 +61,7 @@ def clean_month_frame(df: pd.DataFrame):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Шаг 3. Чищу .xls и собираю месячную сводку combined_data.")
     parser.add_argument("month_dir", type=Path, help="папка месяца, например data/2026/08.26")
     parser.add_argument("--keep-xls", action="store_true",
                         help="не удалять исходные .xls после конвертации")
