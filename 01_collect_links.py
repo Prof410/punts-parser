@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+
 # Шаг 1. Собираю ссылки на .xls за месяц со страницы АТС.
-#
+
 # На странице /results/market/svnc нет прямых ссылок на файлы. Месяц выбирается
 # в <select>, а HTML со ссылками подгружается отдельным POST-запросом на /js-data.
 # Скрипт повторяет этот запрос и сохраняет ссылки в links.txt.
@@ -68,7 +70,7 @@ def parse_month_options(page_html: str) -> dict[str, dict[str, str]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Шаг 1. Собираю ссылки на .xls за месяц со страницы АТС.")
     parser.add_argument("month", help="месяц в формате 08.26")
     parser.add_argument(
         "--data-root",
