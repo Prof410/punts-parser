@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+
 # Шаг 5. Проверяю, что итоговый ver2.xlsx совпадает с исходными данными.
-#
+
 # Проверяю три вещи:
 #   1) Sheet1 = combined_data (без строки с именами файлов);
 #   2) Main = Sheet1, развёрнутый по участникам;
@@ -50,7 +52,7 @@ def read_koeff(path: Path) -> list[list[object]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Шаг 5. Проверяю, что итоговый ver2.xlsx совпадает с исходными данными.")
     parser.add_argument("month_dir", type=Path)
     parser.add_argument("--ver2", required=True, type=Path)
     parser.add_argument("--koeff", required=True, type=Path)
