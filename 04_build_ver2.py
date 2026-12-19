@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
+
 # Шаг 4. Собираю итоговый NN_26_ver2.xlsx по шаблону предыдущего месяца.
-#
+
 # Беру:
 #   * combined_data_MM26.xlsx — цены по участникам;
 #   * koeff.xls — коэффициенты оплаты мощности;
@@ -174,7 +176,7 @@ def recalc_with_libreoffice(path: Path) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Шаг 4. Собираю итоговый NN_ver2.xlsx по шаблону предыдущего месяца.")
     parser.add_argument("month_dir", type=Path, help="папка месяца, например data/2026/08.26")
     parser.add_argument("--koeff", required=True, type=Path,
                         help="xls с коэффициентами, например 20260910_082026_koeff.xls")
